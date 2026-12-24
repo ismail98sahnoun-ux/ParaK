@@ -67,7 +67,7 @@
     <!-- MENU NAV (DESKTOP) -->
     <nav class="hidden md:flex items-center gap-8">
       <a href="index.html" class="text-sm font-medium hover:text-primary">Accueil</a>
-      <a href="#products" class="text-sm font-medium hover:text-primary">Nos produits</a>
+      <a href="index.html#products" class="text-sm font-medium hover:text-primary">Nos produits</a>
       <button onclick="openContactModal()" class="text-sm font-medium hover:text-primary">Contact</button>
     </nav>
 
@@ -89,7 +89,7 @@
     class="hidden md:hidden flex flex-col items-center justify-center space-y-4 py-4 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 transition-all duration-300"
   >
     <a href="index.html" class="block w-full text-center py-2 text-base font-medium hover:text-primary menu-link">Accueil</a>
-    <a href="#products" class="block w-full text-center py-2 text-base font-medium hover:text-primary menu-link">Nos produits</a>
+    <a href="index.html#products" class="block w-full text-center py-2 text-base font-medium hover:text-primary menu-link">Nos produits</a>
     <button onclick="openContactModal()" class="block w-full text-center py-2 text-base font-medium hover:text-primary menu-link">Contact</button>
     <a href="tel:+212665298082" class="block w-full text-center py-2 text-base font-bold text-primary menu-link">📞 06 65 29 80 82</a>
   </div>
@@ -101,13 +101,13 @@
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col lg:flex-row gap-12 items-center">
     
 <!-- Galerie d’images -->
-<div class="flex-1">
+<div class="flex-1 w-full min-w-0">
 
   <!-- Image principale -->
   <div class="relative w-full h-80 md:h-[450px] rounded-xl overflow-hidden shadow-md bg-gray-100 flex items-center justify-center">
     <img
       id="mainImage"
-      src="http://images-eu.ssl-images-amazon.com/images/I/71K+u0KDFrL._AC_UL600_SR600,600_.jpg"
+      src="https://images-eu.ssl-images-amazon.com/images/I/71K+u0KDFrL._AC_UL600_SR600,600_.jpg"
       alt="Tensiomètre Beurer"
       class="max-h-full max-w-full object-contain transition-all duration-300"
     >
@@ -120,7 +120,7 @@
   <!-- Miniatures défilables -->
 <div class="flex gap-4 mt-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
   <img
-    src="http://images-eu.ssl-images-amazon.com/images/I/71K+u0KDFrL._AC_UL600_SR600,600_.jpg"
+    src="https://images-eu.ssl-images-amazon.com/images/I/71K+u0KDFrL._AC_UL600_SR600,600_.jpg"
     alt="tensiomètre vue 1"
     class="thumbnail w-24 h-20 flex-shrink-0 rounded-lg cursor-pointer border-2 border-transparent hover:border-blue-500 transition object-contain snap-start"
     onclick="changeImage(this)"
@@ -135,22 +135,6 @@
 
 </div>
 
-
-<!-- Script -->
-<script>
-  function changeImage(element) {
-    const mainImage = document.getElementById('mainImage');
-    mainImage.src = element.src;
-
-    // Retire la bordure active des autres miniatures
-    document.querySelectorAll('.thumbnail').forEach(img => {
-      img.classList.remove('border-blue-500');
-    });
-
-    // Ajoute la bordure à la miniature sélectionnée
-    element.classList.add('border-blue-500');
-  }
-</script>
 
 <!-- Styles supplémentaires -->
 <style>
@@ -188,19 +172,22 @@
       Vente : 
       <span class="line-through text-red-600 dark:text-red-400 mr-2">800 Dhs</span>
       <span>650 Dhs</span>
+    </p>
     <p class="mb-1">Livraison gratuite à Fès</p>
     <p class="mb-1">Supplément pour livraisons hors Fès</p>
-    </p>
   </div>
 
   <p class="text-gray-700 dark:text-gray-300 mb-6">
     Contactez-nous pour obtenir un <strong>devis personnalisé</strong> ou plus d’informations sur la vente.
   </p>
 
-  <div class="flex items-center gap-4">
+  <div class="flex flex-wrap items-center gap-4">
     <button onclick="openContactModal()" class="bg-primary text-gray-900 font-bold px-6 py-3 rounded-lg hover:opacity-90 transition">
       Acheter
     </button>
+    <a href="https://wa.me/212665298082?text=Bonjour%20ParaKrouna%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Tensiom%C3%A8tre%20Beurer." target="_blank" rel="noopener" class="inline-flex items-center gap-2 border-2 border-primary text-gray-900 font-bold px-6 py-3 rounded-lg hover:bg-primary/10 transition">
+      <span class="material-symbols-outlined" aria-hidden="true">chat</span>WhatsApp
+    </a>
   </div>
 </div>
 
@@ -217,6 +204,7 @@
             <li>📍 Av. Ibn El Atir, Fès 30050</li>
             <li>✉️ <a href="mailto:contact@parakrouna.ma" class="hover:text-primary">contact@parakrouna.ma</a></li>
             <li>📞 <a href="tel:+212665298082" class="hover:text-primary">06 65 29 80 82</a></li>
+            <li>💬 <a href="https://wa.me/212665298082?text=Bonjour%20ParaKrouna%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Tensiom%C3%A8tre%20Beurer." target="_blank" rel="noopener" class="hover:text-primary font-bold">Écrire sur WhatsApp</a></li>
           </ul>
         </div>
       </div>
@@ -267,66 +255,21 @@
 
 
 
-    </main>
+    
+<!-- PHOTOS RÉELLES : déposer 1.jpg, 2.jpg... dans photos/tensiometre/ -->
+<section data-photos="tensiometre" data-nom="Tensiomètre Beurer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <h2 class="text-3xl font-bold text-center mb-8">Photos réelles</h2>
+  <div data-grid class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+</section>
 
-<!DOCTYPE html>
-<html lang="fr" class="light">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vos avantages exclusifs - Para Krouna</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-
-  <!-- Tailwind Config -->
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            primary: "#19e65e",
-          },
-          fontFamily: {
-            display: ["Inter", "sans-serif"],
-          },
-          borderRadius: {
-            DEFAULT: "0.25rem",
-            lg: "0.5rem",
-            xl: "0.75rem",
-            full: "9999px",
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    html, body {
-      background: transparent !important;
-      font-family: 'Inter', sans-serif;
-    }
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-  </style>
-</head>
-
-<body class="font-display bg-transparent">
-
+<!-- AVANTAGES -->
+<section class="max-w-7xl mx-auto w-full">
   <div class="flex flex-col gap-10 px-4 py-16 bg-transparent">
     <div class="flex flex-col items-center text-center gap-4 bg-transparent">
-  <h1 class="text-3xl font-bold text-center mb-8">
+  <h2 class="text-3xl font-bold text-center mb-8">
 
         Vos avantages exclusifs
-      </h1>
+      </h2>
       <p class="text-gray-600 text-base leading-normal max-w-[720px]">
         Profitez d'une expérience d'achat simple, sécurisée et pleine de bénéfices.
       </p>
@@ -340,7 +283,7 @@
           <span class="material-symbols-outlined">local_shipping</span>
         </div>
         <div class="flex flex-col gap-1">
-          <h2 class="text-gray-800 text-base font-bold leading-tight">Livraison gratuite à Fès</h2>
+          <h3 class="text-gray-800 text-base font-bold leading-tight">Livraison gratuite à Fès</h3>
           <p class="text-gray-500 text-sm leading-normal">Supplément hors Fès</p>
         </div>
       </div>
@@ -351,7 +294,7 @@
           <span class="material-symbols-outlined">lock</span>
         </div>
         <div class="flex flex-col gap-1">
-          <h2 class="text-gray-800 text-base font-bold leading-tight">Paiement à la livraison</h2>
+          <h3 class="text-gray-800 text-base font-bold leading-tight">Paiement à la livraison</h3>
           <p class="text-gray-500 text-sm leading-normal">Simple et sécurisé</p>
         </div>
       </div>
@@ -362,35 +305,16 @@
           <span class="material-symbols-outlined">support_agent</span>
         </div>
         <div class="flex flex-col gap-1">
-          <h2 class="text-gray-800 text-base font-bold leading-tight">Conseil d'Expert</h2>
+          <h3 class="text-gray-800 text-base font-bold leading-tight">Conseil d'Expert</h3>
           <p class="text-gray-500 text-sm leading-normal">Nos conseillers vous répondent</p>
         </div>
       </div>
 
     </div>
   </div>
-<script>
-  const menuBtn = document.getElementById('menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const menuLinks = document.querySelectorAll('.menu-link');
+</section>
+    </main>
 
-  // Toggle du menu
-  menuBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-    menuBtn.textContent = mobileMenu.classList.contains('hidden') ? '☰' : '✕';
-  });
-
-  // Fermer le menu quand on clique sur un lien
-  menuLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      menuBtn.textContent = '☰';
-    });
-  });
-</script>
-
-</body>
-</html>
     <!-- FOOTER -->
     <footer class="bg-white dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -403,11 +327,11 @@
 <div>
   <h4 class="text-sm font-semibold uppercase mb-4">Navigation</h4>
   <ul class="space-y-2 text-sm">
-    <li><a href="#products" class="hover:text-primary">Nos Produits</a></li>
+    <li><a href="index.html#products" class="hover:text-primary">Nos Produits</a></li>
     <li>
       <button 
         onclick="openContactModal()" 
-        class="over:text-primary:opacity-90 transition w-full text-left"
+        class="hover:text-primary transition w-full text-left"
       >
         Contact
       </button>
@@ -430,27 +354,6 @@
 
   </div>
 
-  <script>
-    function changeImage(element) {
-      const mainImage = document.getElementById("mainImage");
-      mainImage.src = element.src;
-      document.querySelectorAll('.thumbnail').forEach(img => img.classList.remove('border-primary'));
-      element.classList.add('border-primary');
-    }
-
-    function openContactModal() {
-      const modal = document.getElementById('contactModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeContactModal() {
-      const modal = document.getElementById('contactModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-  </script>
+  <script src="site.js"></script>
 </body>
 </html>
-
-
