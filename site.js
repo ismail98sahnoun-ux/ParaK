@@ -83,7 +83,7 @@ async function showRealPhotos(section) {
     const img = document.createElement('img');
     img.src = src;
     img.alt = `${section.dataset.nom} - photo réelle ${n}`;
-    img.className = 'w-full h-56 object-cover rounded-xl border border-gray-200 hover:opacity-90 transition';
+    img.className = 'w-full aspect-square object-cover rounded-xl border border-gray-200 hover:opacity-90 transition';
     link.appendChild(img);
     grid.appendChild(link);
     section.classList.remove('hidden');
