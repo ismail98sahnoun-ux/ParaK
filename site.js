@@ -91,12 +91,6 @@ async function showRealPhotos(section) {
 }
 document.querySelectorAll('[data-photos]').forEach(showRealPhotos);
 
-// Produit sans photo officielle : la photo n°1 du dossier remplace « Photo à venir ».
-document.querySelectorAll('img[data-photo-produit]').forEach(async img => {
-  const src = await findPhoto(img.dataset.photoProduit, 1);
-  if (src) img.src = src;
-});
-
 // ---------- Avis clients (voir avis.js) ----------
 const avisSection = document.getElementById('avis');
 if (avisSection && typeof AVIS !== 'undefined' && AVIS.length) {
