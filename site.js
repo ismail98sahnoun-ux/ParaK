@@ -82,7 +82,7 @@ async function showRealPhotos(section) {
     link.target = '_blank';
     const img = document.createElement('img');
     img.src = src;
-    img.alt = `${section.dataset.nom} - photo réelle ${n}`;
+    img.alt = `${section.dataset.nom} - photo ${n}`;
     img.className = 'w-full aspect-square object-cover rounded-xl border border-gray-200 hover:opacity-90 transition';
     link.appendChild(img);
     grid.appendChild(link);
